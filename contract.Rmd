@@ -3,12 +3,12 @@ title: Grading Contract
 date: "`r format(Sys.time(), '%B %d %Y')`"
 output: github_document
 params:
-  weekonemonday: "2023-01-09"
+  weekonemonday: "2026-01-12"
   thesisdeadline: "2023-01-10"
   springbreak: "2023-01-10"
-  name: Tukey Cat
-  labs: 11
-  portfolios: 10
+  name: Saima Arina
+  labs: 7
+  portfolios: 6
   grade:
     label: Grade
     value: A
@@ -19,7 +19,7 @@ params:
     - Pass
   startweek:
     label: Weekly Due Date
-    value: Friday
+    value: Saturday
     input: select
     choices:
     - Monday
@@ -27,6 +27,7 @@ params:
     - Wednesday
     - Thursday
     - Friday
+    - Saturday
 ---
 
 ```{r setup, include=FALSE}
@@ -95,6 +96,12 @@ advdate <- function(weekonemonday,
                  "m",
                  "mon")) {
       tmp <- paste0(tmon)
+    } else if (assignment %in%
+               c("saturday",
+                 "Saturday",
+                 "s",
+                 "sat")) {
+      tmp <- paste0(tsat)
     }
   } else{
     tmp <- paste0(unit, zadv, ", ", tmon, " - ", tfri, " : ", topic[week])
